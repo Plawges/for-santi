@@ -1,0 +1,1026 @@
+/* ==========================================================
+   UNDER THE SAME SKY
+   A birthday gift for Santi.
+
+   Designed and developed with love by Weslie.
+   Guided by ChatGPT (Lead Dev.)
+
+   Version 1.0
+========================================================== */
+
+
+/* ==========================================================
+   GOOGLE FONTS
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500&display=swap');
+
+
+/* ==========================================================
+   RESET
+========================================================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:#05152d;
+
+    color:white;
+
+    overflow:hidden;
+
+}
+
+
+/* ==========================================================
+   BACKGROUND
+========================================================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-10;
+
+}
+
+
+/* ==========================================================
+   SKY
+========================================================== */
+
+.sky{
+
+    position:absolute;
+    inset:0;
+
+    background-image:url("../Assets/images/background/starry-night-background.png");
+    background-size:105%;
+    background-position:center 40%;
+    background-repeat:no-repeat;
+
+}
+
+
+/* ==========================================================
+   AURORA GLOW
+========================================================== */
+
+.background::before,
+.background::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:700px;
+    height:700px;
+
+    border-radius:50%;
+
+    filter:blur(140px);
+
+    opacity:.25;
+
+    animation:auroraFloat 35s ease-in-out infinite alternate;
+
+}
+
+.background::before{
+
+    left:-220px;
+    top:-180px;
+
+    background:#3b82f6;
+
+}
+
+.background::after{
+
+    right:-200px;
+    bottom:-220px;
+
+    background:#ffd166;
+
+}
+
+
+/* ==========================================================
+   tsParticles Layer
+========================================================== */
+
+#tsparticles{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:-2;
+
+}
+
+/* ==========================================================
+   NEBULA
+========================================================== */
+
+.nebula{
+
+    position:absolute;
+
+    inset:-40%;
+
+    z-index:-4;
+
+    opacity:.55;
+
+    background:
+
+    radial-gradient(
+        circle at 18% 18%,
+        rgba(255,214,90,.38),
+        transparent 24%
+    ),
+
+    radial-gradient(
+        circle at 78% 24%,
+        rgba(80,150,255,.35),
+        transparent 28%
+    ),
+
+    radial-gradient(
+        circle at 45% 65%,
+        rgba(255,255,255,.12),
+        transparent 18%
+    ),
+
+    radial-gradient(
+        circle at 82% 72%,
+        rgba(60,120,255,.30),
+        transparent 24%
+    ),
+
+    radial-gradient(
+        circle at 35% 35%,
+        rgba(255,200,120,.20),
+        transparent 20%
+    );
+
+    filter:blur(130px);
+
+    mix-blend-mode:screen;
+
+    animation:nebulaMove 60s ease-in-out infinite alternate;
+
+}
+
+/* ==========================================================
+   VAN GOGH BRUSH STROKES
+========================================================== */
+
+.wind-layer{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:-3;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    opacity:.75;
+
+    mix-blend-mode:screen;
+
+}
+
+.wind-layer svg{
+
+    width:100%;
+
+    height:100%;
+
+}
+
+.wind{
+
+    fill:none;
+
+    stroke-linecap:round;
+
+    stroke-linejoin:round;
+
+    stroke-width:48;
+
+    filter:blur(1.3px);
+
+}
+
+.stroke1{
+
+    stroke:rgba(120,185,255,.36);
+
+    animation:flow1 24s ease-in-out infinite alternate;
+
+}
+
+.stroke2{
+
+    stroke:rgba(255,220,120,.34);
+
+    animation:flow2 28s ease-in-out infinite alternate;
+
+}
+
+.stroke3{
+
+    stroke:rgba(90,150,255,.34);
+
+    animation:flow3 32s ease-in-out infinite alternate;
+
+}
+
+.stroke4{
+
+    stroke:rgba(255,255,255,.20);
+
+    animation:flow4 26s ease-in-out infinite alternate;
+
+}
+
+/* ==========================================================
+   NEBULA ANIMATION
+========================================================== */
+
+@keyframes nebulaMove{
+
+    from{
+
+        transform:
+        rotate(0deg)
+        scale(1);
+
+    }
+
+    to{
+
+        transform:
+        rotate(7deg)
+        scale(1.15);
+
+    }
+
+}
+
+
+/* ==========================================================
+   AURORA
+========================================================== */
+
+@keyframes auroraFloat{
+
+    from{
+
+        transform:
+        translate(0,0);
+
+    }
+
+    to{
+
+        transform:
+        translate(70px,-40px);
+
+    }
+
+}
+
+
+/* ==========================================================
+   BRUSH STROKES
+========================================================== */
+
+@keyframes flow1{
+
+    from{
+
+        transform:
+        translateX(-30px)
+        rotate(-1deg);
+
+    }
+
+    to{
+
+        transform:
+        translateX(40px)
+        rotate(1deg);
+
+    }
+
+}
+
+@keyframes flow2{
+
+    from{
+
+        transform:
+        translateY(-18px);
+
+    }
+
+    to{
+
+        transform:
+        translateY(22px);
+
+    }
+
+}
+
+@keyframes flow3{
+
+    from{
+
+        transform:
+        translate(-18px,-8px);
+
+    }
+
+    to{
+
+        transform:
+        translate(18px,10px);
+
+    }
+
+}
+
+@keyframes flow4{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.04);
+
+    }
+
+}
+
+
+/* ==========================================================
+   BACKGROUND BREATHING
+========================================================== */
+
+@keyframes breathe{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.025);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================================================
+   Brush Drift
+========================================================== */
+
+@keyframes drift{
+
+    from{
+
+        transform:
+
+        translateX(-30px)
+
+        rotate(-1deg)
+
+        scale(1);
+
+    }
+
+    to{
+
+        transform:
+
+        translateX(30px)
+
+        rotate(1deg)
+
+        scale(1.03);
+
+    }
+
+}
+
+/* ==========================================================
+   INTRO
+========================================================== */
+
+#intro{
+
+    pointer-events:none;
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    z-index:100;
+
+    padding:2rem;
+
+    transition:
+
+        opacity 2s ease,
+
+        transform 2s ease;
+
+}
+
+#intro.entered{
+
+    opacity:0;
+
+    transform:
+
+        translateY(-50px);
+
+    pointer-events:none;
+
+}
+
+/* ==========================================================
+   Title
+========================================================== */
+
+.title{
+
+    font-family:
+
+        "Cormorant Garamond",
+
+        serif;
+
+    font-size:
+
+        clamp(4rem,8vw,7rem);
+
+    font-weight:300;
+
+    letter-spacing:5px;
+
+    color:white;
+
+    text-shadow:
+
+        0 0 18px rgba(255,255,255,.35),
+
+        0 0 60px rgba(160,200,255,.20);
+
+    margin-bottom:18px;
+
+}
+
+/* ==========================================================
+   Subtitle
+========================================================== */
+
+.subtitle{
+
+    font-size:1.2rem;
+
+    line-height:2;
+
+    color:#d9e7ff;
+
+    max-width:700px;
+
+    margin-bottom:45px;
+
+    opacity:.95;
+
+}
+
+/* ==========================================================
+   Enter Button
+========================================================== */
+
+#enterButton{
+
+    background:
+
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:
+
+    1px solid rgba(255,255,255,.18);
+
+    color:white;
+
+    padding:
+
+    16px 38px;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    transition:
+
+        transform .35s,
+
+        background .35s,
+
+        box-shadow .35s;
+
+    visibility: hidden;
+}
+
+#enterButton:hover{
+
+    transform:
+
+        translateY(-5px)
+
+        scale(1.05);
+
+    background:
+
+        rgba(255,255,255,.16);
+
+    box-shadow:
+
+        0 0 35px
+
+        rgba(255,255,255,.18);
+
+}
+
+/* ==========================================================
+   CONSTELLATION LAYER
+========================================================== */
+
+#constellation-layer{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:20;
+
+    pointer-events:none;
+
+}
+
+/* ==========================================================
+   MEMORY STAR
+========================================================== */
+
+.memory-star{
+
+    position:absolute;
+
+    width:14px;
+
+    height:14px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    pointer-events:auto;
+
+    background:white;
+
+    transform:translate(-50%,-50%);
+
+    box-shadow:
+
+        0 0 8px white,
+
+        0 0 18px #9ccfff,
+
+        0 0 38px #ffe08a;
+
+    transition:
+
+        transform .45s,
+
+        box-shadow .45s,
+
+        filter .45s;
+
+    animation:
+
+        starPulse 4s ease-in-out infinite;
+
+}
+
+.memory-star:hover{
+
+    transform:
+
+        translate(-50%,-50%)
+
+        scale(1.8);
+
+    filter:brightness(1.25);
+
+    box-shadow:
+
+        0 0 15px white,
+
+        0 0 35px #9ecfff,
+
+        0 0 75px #ffd166;
+
+}
+
+.memory-star::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-14px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+        rgba(255,255,255,.18),
+
+        transparent 70%
+
+    );
+
+    opacity:0;
+
+    transition:.5s;
+
+}
+
+.memory-star:hover::after{
+
+    opacity:1;
+
+}
+
+@keyframes starPulse{
+
+    0%{
+
+        opacity:.65;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:.7;
+
+    }
+
+}
+
+.memory-label{
+
+    position:absolute;
+
+    transform:
+
+        translate(-50%,-160%);
+
+    color:white;
+
+    font-size:.95rem;
+
+    font-family:
+
+        "Cormorant Garamond",
+
+        serif;
+
+    letter-spacing:1px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.35s;
+
+    white-space:nowrap;
+
+}
+
+/* ==========================================================
+   MEMORY CARD
+========================================================== */
+
+/* ==========================================================
+   MEMORY CARD
+========================================================== */
+
+/* ==========================================================
+   MEMORY CARD
+========================================================== */
+
+#memoryCard{
+
+    position:fixed;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%, -58px)
+        scale(.96);
+
+    width:min(720px,90vw);
+
+    max-height:80vh;
+
+    overflow-y:auto;
+
+    padding:45px;
+
+    border-radius:30px;
+
+    background:
+        rgba(8,18,45,.78);
+
+    backdrop-filter:blur(24px);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 25px 90px rgba(0,0,0,.45);
+
+    color:white;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+
+        opacity .75s ease,
+
+        transform .75s cubic-bezier(.22,1,.36,1),
+
+        box-shadow .75s ease;
+
+    z-index:999;
+
+}
+
+#memoryCard::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+#memoryCard::-webkit-scrollbar-thumb{
+
+    background:
+
+        rgba(255,255,255,.25);
+
+    border-radius:20px;
+
+}
+
+#memoryCard::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+#memoryMessage{
+
+    font-family:Inter,sans-serif;
+
+    font-size:1.08rem;
+
+    line-height:2.2;
+
+    color:#edf4ff;
+
+    white-space:pre-line;
+
+}
+
+#memoryCard.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    box-shadow:
+
+        0 30px 120px rgba(0,0,0,.55),
+
+        0 0 60px rgba(255,220,120,.06);
+
+}
+
+#memoryTitle{
+
+    font-family:
+
+        "Cormorant Garamond",
+        serif;
+
+    font-size:2.2rem;
+
+    margin-bottom:20px;
+
+}
+
+#memoryMessage{
+
+    font-family:Inter,sans-serif;
+
+    line-height:2;
+
+    color:#dfe8ff;
+
+    white-space:pre-line;
+
+}
+
+/* ==========================================================
+   Return Button
+========================================================== */
+
+#closeMemory{
+
+    display:block;
+
+    margin:40px auto 0 auto;
+
+    padding:14px 26px;
+
+    border:none;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:1.1rem;
+
+    letter-spacing:1px;
+
+    color:white;
+
+    background:
+
+        rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:
+
+        transform .35s,
+
+        background .35s,
+
+        box-shadow .35s;
+
+}
+
+#closeMemory:hover{
+
+    transform:translateY(-3px);
+
+    background:
+
+        rgba(255,255,255,.16);
+
+    box-shadow:
+
+        0 0 20px rgba(255,255,255,.15);
+
+}
+
+/* ==========================================================
+   Background Blur
+========================================================== */
+
+.background.blur{
+
+    filter:blur(6px);
+
+    transition:filter .8s ease;
+
+}
+
+#constellation-layer.blur{
+
+    filter:blur(3px);
+
+    transition:filter .8s ease;
+
+}
+
+#intro.blur{
+
+    filter:blur(6px);
+
+    transition:filter .8s ease;
+
+}
+
+/* =======================================
+   Intro Transition
+======================================= */
+
+#introContent{
+
+    transition:
+
+        opacity 2.2s ease,
+
+        transform 2.2s ease;
+
+}
+
+#intro.hide #introContent{
+
+    opacity:0;
+
+    transform:
+
+        translateY(-40px)
+
+        scale(.98);
+
+}

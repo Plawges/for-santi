@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =======================================
+         Basic Page Information
+    ======================================== -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Under the Same Sky</title>
+
+    <!-- =======================================
+         Stylesheet
+    ======================================== -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- =======================================
+         BACKGROUND
+    ======================================== -->
+
+    <div class="background">
+
+        <!-- Night Sky -->
+        <div class="sky"></div>
+
+        <!-- Nebula Glow -->
+        <div class="nebula"></div>
+
+        <!-- Van Gogh Wind Layer -->
+        <div class="wind-layer">
+
+        </div>
+
+        <!-- Animated Stars -->
+        <div id="tsparticles"></div>
+
+    </div>
+
+    <!-- =======================================
+         CONSTELLATION LAYER
+    ======================================== -->
+
+    <div id="constellation-layer"></div>
+
+    <!-- =======================================
+         INTRO
+    ======================================== -->
+
+    <section id="intro">
+
+        <h1 class="title">
+
+            Under the Same Sky
+
+        </h1>
+
+        <p class="subtitle">
+
+            For the boy who crossed an ocean,
+            yet never stopped feeling like home.
+
+        </p>
+
+        <button id="enterButton">
+
+            Step Inside
+
+        </button>
+
+    </section>
+
+    <!-- =======================================
+         STORY CONTAINER
+    ======================================== -->
+
+    <main id="story">
+
+        <!-- Future story cards will be inserted here -->
+
+    </main>
+
+    <!-- =======================================
+         BACKGROUND MUSIC
+    ======================================== -->
+
+    <audio
+        id="bgMusic"
+        autoplay
+        loop
+        preload="auto">
+
+        <source
+            src="Assets/audio/lalim.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+    <!-- =======================================
+         Libraries
+    ======================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/preset-stars@3/tsparticles.preset.stars.bundle.min.js"></script>
+
+    <!-- =======================================
+     Memory Card
+    ======================================= -->
+
+    <div id="memoryCard">
+
+    <button id="closeMemory">
+
+         ✦
+
+    </button>
+
+    <h2 id="memoryTitle"></h2>
+
+    <div id="memoryMessage"></div>
+
+    </div>
+
+    <!-- =======================================
+         Main Script
+    ======================================== -->
+
+    <script src="js/script.js"></script>
+
+
+</body>
+
+</html>
